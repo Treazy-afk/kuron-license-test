@@ -1,0 +1,21 @@
+KURON reusable licence screen (independent educational projects)
+
+Files:
+  kuron-license-widget.js - reusable browser UI
+  kuron_license_api.py - example Python KeyAuth verifier
+
+1. Host kuron_license_api.py on a separate HTTPS-backed service with Python 3.11 and aiohttp installed. It uses PORT (default 8080). Do NOT launch a second listener on the existing bot's occupied port 17232.
+2. Set KEYAUTH_NAME=Kuron, KEYAUTH_OWNER_ID=9BREMQNUB6, KEYAUTH_VERSION=1.0, CORS_ORIGIN to your exact site origin, and KURON_PROJECTS to a comma-separated list such as portfolio-demo,another-demo. Configure these as environment variables or load .env in the process launcher. No Seller Key belongs in browser code. This verifier uses the KeyAuth client API, not the Seller API.
+3. Load kuron-license-widget.js on the project page and call:
+
+   KuronLicense.mount({
+     apiBase: 'https://YOUR-HTTPS-API-HOST',
+     project: 'portfolio-demo',
+     onVerified: (result) => { startYourDemo(); }
+   });
+
+   Only start the independent demo after onVerified fires.
+
+4. Test with an unused test licence from your existing Discord /key command. Verify invalid/expired/revoked keys are rejected. Do not issue paid keys until tested end to end.
+
+LIMITATIONS: This is an example integration, not a production-ready identity/authentication service. It checks KeyAuth licence login and a reported future subscription expiry; it does NOT prove unique customer identity, implement one-user-per-key binding, or prevent browser code bypass. KeyAuth HWID Lock/Force HWID can reject blank HWID verification: this example deliberately does not invent a device ID. Do not disable HWID protection on your live app solely to make this example work. Test with a separate KeyAuth app/configuration or build a real authenticated account-binding flow. API response fields and server deployment have not been live-tested against your KeyAuth account. CORS is not authentication. Add rate limits, verified login, per-project authorisation, server-side protected operations and an HTTPS proxy before production use.
