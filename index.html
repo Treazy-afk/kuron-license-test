@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KURON Licence Test</title>
+</head>
+
+<body style="background:#090d17;color:white;font-family:Arial">
+
+    <script src="./kuron-license-widget.js"></script>
+
+    <script>
+        KuronLicense.mount({
+            apiBase: 'https://kuron-license-api.onrender.com',
+            project: 'portfolio-demo',
+
+            onVerified: () => {
+                alert("KURON licence verified successfully!");
+            }
+        });
+    </script>
+
+</body>
+</html>
